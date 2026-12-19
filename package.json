@@ -1,0 +1,15 @@
+{
+  "name": "cronotom",
+  "version": "1.0.0",
+  "description": "Jogo de linha do tempo musical para até 10 jogadores, cada um no seu celular.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/game.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.18.0"
+  }
+}

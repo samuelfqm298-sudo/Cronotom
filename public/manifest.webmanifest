@@ -1,0 +1,11 @@
+{
+  "name": "Cronotom",
+  "short_name": "Cronotom",
+  "description": "Monte sua linha do tempo musical.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d1020",
+  "theme_color": "#0d1020",
+  "lang": "pt-BR",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

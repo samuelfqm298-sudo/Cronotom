@@ -1,0 +1,109 @@
+/* Cronotom — layout: coluna única de celular; cartas coloridas por década sobre fundo de tinta azul. */
+:root {
+  --ink: #0d1020;
+  --panel: #171b30;
+  --panel-2: #20254a;
+  --line: #2a3050;
+  --text: #eef0fa;
+  --muted: #9aa2c4;
+  --sun: #ffd23f;
+  --sun-ink: #2b2200;
+  --danger: #ff6b7a;
+  --ok: #4fd6a0;
+  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ink); color: var(--text); font-family: var(--body); font-size: 16px; -webkit-text-size-adjust: 100%; }
+body { min-height: 100dvh; padding: env(safe-area-inset-top, 0) max(16px, env(safe-area-inset-right, 0)) calc(24px + env(safe-area-inset-bottom, 0)) max(16px, env(safe-area-inset-left, 0)); }
+#app { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; padding-top: 14px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+
+/* Home */
+.hero { padding: 28px 0 8px; display: flex; flex-direction: column; gap: 10px; }
+.logo { font-family: var(--display); font-weight: 800; font-size: 52px; letter-spacing: -1.5px; line-height: 1; }
+.logo i { font-style: normal; color: var(--sun); }
+.tag { color: var(--muted); max-width: 32ch; }
+.stripe { display: flex; gap: 6px; margin-top: 6px; }
+.stripe span { height: 8px; flex: 1; border-radius: 4px; background: hsl(var(--h) 70% 48%); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+input[type=text], select { background: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; min-height: 48px; color: var(--text); width: 100%; }
+input.code { text-transform: uppercase; letter-spacing: 6px; font-family: var(--display); font-weight: 800; font-size: 22px; text-align: center; }
+.btn { border: 0; border-radius: 14px; min-height: 48px; padding: 0 18px; font-weight: 700; background: var(--panel-2); color: var(--text); }
+.btn.primary { background: var(--sun); color: var(--sun-ink); }
+.btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+.btn.danger { background: transparent; border: 1px solid var(--danger); color: var(--danger); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.row > * { flex: 1 1 140px; min-width: 0; }
+
+/* Barra superior */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.room { font-family: var(--display); font-weight: 800; letter-spacing: 3px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+.sound { min-height: 40px; padding: 0 14px; font-size: 14px; }
+.sound.on { background: var(--sun); color: var(--sun-ink); }
+
+/* Jogadores */
+.players { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.players::-webkit-scrollbar { display: none; }
+.chip { flex: 0 0 auto; min-width: 104px; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; }
+.chip b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px; }
+.chip small { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.chip.active { border-color: var(--sun); box-shadow: inset 0 0 0 1px var(--sun); }
+.chip.offline { opacity: .5; }
+.chip.me b::after { content: " (você)"; color: var(--muted); font-weight: 400; }
+
+/* Disco misterioso */
+.mystery { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 16px; display: flex; gap: 16px; align-items: center; }
+.disc { flex: 0 0 92px; width: 92px; height: 92px; border-radius: 50%; border: 0; padding: 0; position: relative;
+  background: repeating-radial-gradient(circle at center, #12162b 0 3px, #1b2040 3px 6px); box-shadow: 0 0 0 3px #2a3050; display: grid; place-items: center; }
+.disc::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 20deg, transparent 0 20%, rgba(255,255,255,.14) 25%, transparent 32% 70%, rgba(255,255,255,.1) 75%, transparent 82%); }
+.disc .label { width: 34px; height: 34px; border-radius: 50%; background: var(--sun); color: var(--sun-ink); display: grid; place-items: center; font-family: var(--display); font-weight: 800; position: relative; z-index: 1; }
+.disc.spin { animation: spin 2.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.mystery .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--sun); }
+.reveal-art { width: 92px; height: 92px; border-radius: 14px; object-fit: cover; flex: 0 0 92px; background: var(--panel-2); }
+
+.banner { border-radius: 16px; padding: 12px 14px; background: var(--panel-2); line-height: 1.35; }
+.banner b { font-family: var(--display); }
+.banner.good { background: rgba(79,214,160,.14); border: 1px solid var(--ok); }
+.banner.bad { background: rgba(255,107,122,.12); border: 1px solid var(--danger); }
+.cd { font-family: var(--display); font-weight: 800; font-variant-numeric: tabular-nums; color: var(--sun); }
+
+/* Linha do tempo */
+.timeline { display: flex; flex-direction: column; gap: 8px; }
+.card { --c: hsl(var(--h) 62% 34%); display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 16px; background: linear-gradient(135deg, var(--c), hsl(var(--h) 62% 26%)); border: 1px solid hsl(var(--h) 70% 52% / .6); }
+.card .yr { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: -1px; font-variant-numeric: tabular-nums; flex: 0 0 auto; min-width: 70px; }
+.card .meta { display: flex; flex-direction: column; min-width: 0; }
+.card .meta b { overflow-wrap: anywhere; line-height: 1.2; }
+.card .meta span { color: rgba(255,255,255,.75); font-size: 14px; overflow-wrap: anywhere; }
+.ghost { width: 100%; text-align: left; background: transparent; border: 2px dashed var(--sun); border-radius: 16px; padding: 12px 14px; color: var(--sun); display: flex; align-items: center; gap: 12px; min-height: 52px; }
+.ghost .q { font-family: var(--display); font-weight: 800; font-size: 26px; min-width: 70px; }
+.ghost.other { border-color: #7f8ad8; color: #aab3f0; }
+.ghost.active { border-color: var(--text); color: var(--text); }
+.slot { width: 100%; min-height: 40px; border: 1px dashed var(--line); border-radius: 12px; background: transparent; color: var(--muted); font-weight: 700; }
+.slot:hover { border-color: var(--sun); color: var(--sun); }
+.empty-gap { height: 4px; }
+
+.who { display: flex; align-items: baseline; justify-content: space-between; }
+.who h3 { font-size: 18px; }
+
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0)); background: var(--danger); color: #2a0006; font-weight: 700; padding: 12px 16px; border-radius: 14px; max-width: min(92vw, 480px); z-index: 20; }
+.toast.info { background: var(--text); color: var(--ink); }
+.conn { text-align: center; font-size: 13px; color: var(--muted); }
+.lobby-code { font-family: var(--display); font-weight: 800; font-size: 56px; letter-spacing: 10px; text-align: center; padding-left: 10px; }
+.plist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.plist li { display: flex; justify-content: space-between; background: var(--ink); border-radius: 10px; padding: 10px 12px; }
+.plist li span:last-child { color: var(--muted); font-size: 13px; }
+.winner { font-family: var(--display); font-size: 26px; font-weight: 800; text-wrap: balance; }
+
+@media (prefers-reduced-motion: reduce) { .disc.spin { animation: none; } }
