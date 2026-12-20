@@ -1,6 +1,6 @@
 {
-  "name": "Cronotom",
-  "short_name": "Cronotom",
+  "name": "Soundguess",
+  "short_name": "Soundguess",
   "description": "Monte sua linha do tempo musical.",
   "start_url": "/",
   "display": "standalone",

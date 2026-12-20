@@ -18,14 +18,14 @@
   let conn = 'connecting';
   let state = null;
   let deadline = 0;
-  let listen = store.get('cronotom.listen') === '1';
+  let listen = store.get('soundguess.listen') === '1';
   let toastMsg = null;
   let toastTimer = null;
   let lastKey = '';
   let loadedUrl = '';
 
   const draft = {
-    name: store.get('cronotom.name') || '',
+    name: store.get('soundguess.name') || '',
     code: (new URLSearchParams(location.search).get('sala') || '').toUpperCase().slice(0, 4),
     slot: null, title: '', artist: '', view: null
   };
@@ -37,7 +37,7 @@
   }
 
   function session() {
-    try { return JSON.parse(store.get('cronotom.session') || 'null'); } catch (e) { return null; }
+    try { return JSON.parse(store.get('soundguess.session') || 'null'); } catch (e) { return null; }
   }
 
   function connect() {
@@ -51,10 +51,10 @@
     };
     ws.onmessage = (e) => {
       let m; try { m = JSON.parse(e.data); } catch (err) { return; }
-      if (m.t === 'joined') store.set('cronotom.session', JSON.stringify({ code: m.code, pid: m.pid }));
+      if (m.t === 'joined') store.set('soundguess.session', JSON.stringify({ code: m.code, pid: m.pid }));
       else if (m.t === 'state') onState(m.state);
       else if (m.t === 'error') toast(m.message);
-      else if (m.t === 'rejoin_failed') { store.del('cronotom.session'); state = null; render(); }
+      else if (m.t === 'rejoin_failed') { store.del('soundguess.session'); state = null; render(); }
     };
     ws.onclose = () => { conn = 'closed'; render(); setTimeout(connect, 1500); };
     ws.onerror = () => { try { ws.close(); } catch (e) { /* ignore */ } };
@@ -112,7 +112,7 @@
   function home() {
     const ok = conn === 'open' ? '' : ' disabled';
     const stripe = [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020].map((y) => '<span style="--h:' + hue(y) + '"></span>').join('');
-    return '<div class="hero"><div class="logo">Crono<i>tom</i></div>' +
+    return '<div class="hero"><div class="logo">Sound<i>guess</i></div>' +
       '<p class="tag">Ouça a música, adivinhe quando saiu e monte a sua linha do tempo.</p><div class="stripe">' + stripe + '</div></div>' +
       '<div class="panel"><label>Seu nome<input id="name" type="text" maxlength="16" autocomplete="nickname" value="' + esc(draft.name) + '"></label>' +
       '<button class="btn primary" data-act="create"' + ok + '>Criar sala</button></div>' +
@@ -143,7 +143,7 @@
   }
 
   function loadingScreen() {
-    return '<div class="hero"><div class="logo">Crono<i>tom</i></div></div><div class="panel"><b>' + esc(state.notice || 'Carregando…') + '</b><p class="muted small">Buscando músicas com trecho de áudio. Pode levar alguns segundos.</p></div>';
+    return '<div class="hero"><div class="logo">Sound<i>guess</i></div></div><div class="panel"><b>' + esc(state.notice || 'Carregando…') + '</b><p class="muted small">Buscando músicas com trecho de áudio. Pode levar alguns segundos.</p></div>';
   }
 
   function game() {
@@ -319,7 +319,7 @@
   // ---------- eventos ----------
   $app.addEventListener('input', (e) => {
     const t = e.target;
-    if (t.id === 'name') { draft.name = t.value; store.set('cronotom.name', t.value); }
+    if (t.id === 'name') { draft.name = t.value; store.set('soundguess.name', t.value); }
     else if (t.id === 'code') { draft.code = t.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4); t.value = draft.code; }
     else if (t.id === 'title') draft.title = t.value;
     else if (t.id === 'artist') draft.artist = t.value;
@@ -341,7 +341,7 @@
     switch (a) {
       case 'create':
         if (!draft.name.trim()) return toast('Digite seu nome.');
-        listen = true; store.set('cronotom.listen', '1');
+        listen = true; store.set('soundguess.listen', '1');
         send({ t: 'create', name: draft.name.trim() });
         break;
       case 'join':
@@ -356,7 +356,7 @@
         break;
       }
       case 'leave':
-        store.del('cronotom.session'); state = null; lastKey = '';
+        store.del('soundguess.session'); state = null; lastKey = '';
         try { ws.close(); } catch (err) { /* reconecta sozinho */ }
         render();
         break;
@@ -371,13 +371,13 @@
       case 'hostskip': send({ t: 'hostskip' }); break;
       case 'reset': send({ t: 'reset' }); break;
       case 'listen':
-        listen = !listen; store.set('cronotom.listen', listen ? '1' : '0');
+        listen = !listen; store.set('soundguess.listen', listen ? '1' : '0');
         if (listen && aud.src) aud.play().catch(() => {});
         else aud.pause();
         render();
         break;
       case 'toggle':
-        if (!listen) { listen = true; store.set('cronotom.listen', '1'); }
+        if (!listen) { listen = true; store.set('soundguess.listen', '1'); }
         if (aud.paused) aud.play().catch(() => {}); else aud.pause();
         render();
         break;

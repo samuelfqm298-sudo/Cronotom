@@ -1,5 +1,5 @@
 {
-  "name": "cronotom",
+  "name": "soundguess",
   "version": "1.0.0",
   "description": "Jogo de linha do tempo musical para até 10 jogadores, cada um no seu celular.",
   "main": "server.js",

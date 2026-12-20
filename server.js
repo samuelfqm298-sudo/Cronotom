@@ -130,7 +130,7 @@ setInterval(() => {
 }, 30000).unref();
 
 if (require.main === module) {
-  server.listen(PORT, () => console.log('Cronotom rodando na porta ' + PORT));
+  server.listen(PORT, () => console.log('Soundguess rodando na porta ' + PORT));
 }
 
 module.exports = { server };

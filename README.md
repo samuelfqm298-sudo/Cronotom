@@ -1,4 +1,4 @@
-# Cronotom
+# Soundguess
 
 Jogo de linha do tempo musical para 2 a 10 jogadores, cada um no próprio celular.
 Uma música misteriosa toca (trecho de 30 s), o jogador da vez decide onde ela entra na sua
