@@ -117,7 +117,42 @@
       '<div class="panel"><label>Seu nome<input id="name" type="text" maxlength="16" autocomplete="nickname" value="' + esc(draft.name) + '"></label>' +
       '<button class="btn primary" data-act="create"' + ok + '>Criar sala</button></div>' +
       '<div class="panel"><label>Código da sala<input id="code" class="code" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" value="' + esc(draft.code) + '"></label>' +
-      '<button class="btn" data-act="join"' + ok + '>Entrar na sala</button></div>' + connLabel();
+      '<button class="btn" data-act="join"' + ok + '>Entrar na sala</button></div>' + rules() + connLabel();
+  }
+
+  function rules() {
+    const li = (t) => '<li>' + t + '</li>';
+    return '<section class="panel rules" aria-labelledby="rules-h"><h2 id="rules-h">Como jogar</h2>' +
+      '<h3>Objetivo</h3><p>Monte a sua linha do tempo musical. Vence quem chegar primeiro a 10 cartas (o anfitrião pode mudar entre 5 e 15).</p>' +
+      '<h3>Começo</h3><ul>' +
+      li('De 2 a 10 jogadores, cada um no próprio celular.') +
+      li('Cada jogador começa com 1 carta já revelada e 2 fichas.') +
+      li('A ordem das vezes é sorteada.') +
+      li('Deixe o som ligado em um aparelho só, de preferência o que está numa caixa de som.') + '</ul>' +
+      '<h3>Na sua vez</h3><ol>' +
+      li('Ouça o trecho de 30 segundos da música misteriosa.') +
+      li('Toque no “+” da sua linha do tempo onde a música entra, do ano mais antigo para o mais novo.') +
+      li('Se quiser, escreva o título e o artista. Acertando os dois, você ganha 1 ficha (máximo de 5). Acentos, maiúsculas e pequenos erros de digitação não contam.') +
+      li('Toque em “Confirmar posição”.') + '</ol>' +
+      '<h3>Roubo</h3><ul>' +
+      li('Depois da jogada, os outros têm 20 segundos para contestar.') +
+      li('Quem tem ficha pode gastar 1 e escolher outro lugar na linha do tempo de quem jogou. A ficha é gasta mesmo que o palpite esteja errado.') +
+      li('Cada posição só pode ser escolhida por uma pessoa.') +
+      li('Ninguém é obrigado a contestar: é só tocar em “Passar”.') + '</ul>' +
+      '<h3>Revelação</h3><ul>' +
+      li('Se o jogador da vez acertou, a carta vai para a linha do tempo dele.') +
+      li('Se errou, a carta vai para quem roubou e acertou, na linha do tempo de quem roubou. Havendo mais de um, vale o primeiro.') +
+      li('Se ninguém acertou, a carta é descartada.') +
+      li('Músicas do mesmo ano valem para qualquer lado.') + '</ul>' +
+      '<h3>Fichas</h3><ul>' +
+      li('Ganhe 1 ficha acertando título e artista.') +
+      li('Gaste 1 ficha para roubar uma jogada.') +
+      li('Gaste 1 ficha para pular uma música na sua vez.') + '</ul>' +
+      '<h3>Fim do jogo</h3><p>A partida termina quando alguém completa o número de cartas combinado. O anfitrião pode iniciar uma nova partida na mesma sala.</p>' +
+      '<h3>Dicas</h3><ul>' +
+      li('O anfitrião escolhe o tipo de música (sucessos conhecidos ou aleatório total), o catálogo do país e o total de cartas.') +
+      li('O anfitrião pode pular a vez de quem saiu ou travou.') +
+      li('Quem perder a conexão volta para a mesma vaga ao abrir o link de novo.') + '</ul></section>';
   }
 
   function lobby() {
